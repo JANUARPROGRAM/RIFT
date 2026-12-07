@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RIFT</string>
+
+    <!-- Navigasi -->
+    <string name="nav_dashboard">Beranda</string>
+    <string name="nav_saved">Koneksi</string>
+    <string name="nav_about">Tentang</string>
+
+    <!-- Beranda -->
+    <string name="dashboard_tagline">Remote desktop VNC untuk Android</string>
+    <string name="dashboard_loading">Memuat…</string>
+    <string name="dashboard_count_zero">Belum ada koneksi tersimpan</string>
+    <string name="dashboard_count_format">%1$d koneksi tersimpan</string>
+    <string name="dashboard_error">Data koneksi tidak dapat dibaca</string>
+    <string name="dashboard_new">Koneksi baru</string>
+    <string name="dashboard_saved">Koneksi tersimpan</string>
+    <string name="dashboard_status_title">Status pengembangan</string>
+    <string name="dashboard_status_body">Penyimpanan koneksi sudah siap. Mesin RFB, viewer, dan renderer GPU dibangun pada fase berikutnya, jadi koneksi ke server belum dapat dilakukan.</string>
+
+    <!-- Koneksi tersimpan -->
+    <string name="saved_title">Koneksi tersimpan</string>
+    <string name="saved_empty">Belum ada koneksi tersimpan.\nTambahkan server VNC pertama Anda.</string>
+    <string name="saved_error">Daftar koneksi tidak dapat dibaca</string>
+    <string name="saved_add_cd">Tambah koneksi baru</string>
+    <string name="profile_locked_cd">Dilindungi password</string>
+    <string name="profile_delete_cd">Hapus koneksi %1$s</string>
+    <string name="delete_title">Hapus koneksi?</string>
+    <string name="delete_message">Koneksi \"%1$s\" akan dihapus dari perangkat ini. Server tidak terpengaruh.</string>
+    <string name="delete_confirm">Hapus</string>
+    <string name="cancel">Batal</string>
+    <string name="delete_failed">Koneksi tidak dapat dihapus</string>
+
+    <!-- Editor koneksi -->
+    <string name="editor_title_new">Koneksi baru</string>
+    <string name="editor_title_edit">Ubah koneksi</string>
+    <string name="editor_name_hint">Nama koneksi</string>
+    <string name="editor_host_hint">Alamat server (IP atau nama host)</string>
+    <string name="editor_host_helper">Contoh: 192.168.1.10</string>
+    <string name="editor_port_hint">Port</string>
+    <string name="editor_port_helper">5900 + nomor display (display :1 = 5901)</string>
+    <string name="editor_password_hint">Password VNC (opsional)</string>
+    <string name="editor_password_helper">VNC Auth hanya memakai 8 karakter pertama</string>
+    <string name="editor_password_keep_hint">Kosongkan untuk mempertahankan password tersimpan</string>
+    <string name="editor_clear_password">Hapus password tersimpan</string>
+    <string name="editor_save">Simpan</string>
+    <string name="editor_save_failed">Koneksi tidak dapat disimpan</string>
+    <string name="editor_load_failed">Koneksi tidak ditemukan atau tidak dapat dibaca</string>
+    <string name="editor_security_note">Password disimpan terenkripsi dengan Android Keystore. Autentikasi VNC standar tidak mengenkripsi lalu lintas data; gunakan SSH tunnel atau VPN (misalnya WireGuard) pada jaringan yang tidak tepercaya.</string>
+
+    <!-- Kesalahan validasi -->
+    <string name="error_name_empty">Nama wajib diisi</string>
+    <string name="error_name_too_long">Maksimal 60 karakter</string>
+    <string name="error_host_empty">Alamat wajib diisi</string>
+    <string name="error_host_invalid">Alamat tidak valid</string>
+    <string name="error_port_empty">Port wajib diisi</string>
+    <string name="error_port_not_number">Port harus berupa angka</string>
+    <string name="error_port_range">Port harus antara 1 dan 65535</string>
+
+    <!-- Tentang -->
+    <string name="about_title">Tentang RIFT</string>
+    <string name="about_version_format">Versi %1$s</string>
+    <string name="about_description">RIFT adalah klien remote desktop untuk Android yang memakai protokol VNC/RFB standar, sehingga dapat terhubung ke server VNC lain yang kompatibel.</string>
+    <string name="about_security_title">Keamanan koneksi</string>
+    <string name="about_security_body">VNC Authentication hanya membuktikan password dan tidak mengenkripsi data layar maupun input. Untuk jaringan yang tidak tepercaya, jalankan RIFT melalui SSH tunnel atau VPN seperti WireGuard, dan jangan membuka port VNC langsung ke internet.</string>
+    <string name="about_scope_title">Cakupan versi ini</string>
+    <string name="about_scope_body">Tersedia: pengelolaan profil koneksi. Belum tersedia: koneksi RFB, tampilan desktop, input, dan pengaturan performa.</string>
+</resources>

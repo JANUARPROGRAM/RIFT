@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/dashboardFragment">
+
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="com.rift.ui.dashboard.DashboardFragment"
+        android:label="@string/nav_dashboard" />
+
+    <fragment
+        android:id="@+id/savedConnectionsFragment"
+        android:name="com.rift.ui.saved.SavedConnectionsFragment"
+        android:label="@string/saved_title" />
+
+    <fragment
+        android:id="@+id/aboutFragment"
+        android:name="com.rift.ui.about.AboutFragment"
+        android:label="@string/about_title" />
+
+    <fragment
+        android:id="@+id/connectionEditorFragment"
+        android:name="com.rift.ui.editor.ConnectionEditorFragment"
+        android:label="@string/editor_title_new">
+        <argument
+            android:name="profileId"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+    </fragment>
+</navigation>

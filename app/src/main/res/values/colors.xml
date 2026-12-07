@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Palet gelap profesional. Kontras teks utama pada latar >= 4,5:1. -->
+    <color name="rift_background">#0E1116</color>
+    <color name="rift_surface">#161B22</color>
+    <color name="rift_surface_variant">#1F2630</color>
+    <color name="rift_outline">#30363D</color>
+    <color name="rift_primary">#58A6FF</color>
+    <color name="rift_on_primary">#0A0F16</color>
+    <color name="rift_on_background">#E6EDF3</color>
+    <color name="rift_on_surface_muted">#9DA7B3</color>
+    <color name="rift_secondary_container">#1F3A5F</color>
+    <color name="rift_on_secondary_container">#D6E6FF</color>
+    <color name="rift_error">#FF7B72</color>
+</resources>

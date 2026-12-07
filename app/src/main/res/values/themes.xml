@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Rift" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/rift_primary</item>
+        <item name="colorOnPrimary">@color/rift_on_primary</item>
+        <item name="colorSecondary">@color/rift_primary</item>
+        <item name="colorSecondaryContainer">@color/rift_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/rift_on_secondary_container</item>
+        <item name="colorSurface">@color/rift_surface</item>
+        <item name="colorOnSurface">@color/rift_on_background</item>
+        <item name="colorSurfaceVariant">@color/rift_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/rift_on_surface_muted</item>
+        <item name="colorSurfaceContainer">@color/rift_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/rift_surface_variant</item>
+        <item name="colorOutline">@color/rift_outline</item>
+        <item name="colorError">@color/rift_error</item>
+        <item name="android:colorBackground">@color/rift_background</item>
+        <item name="colorOnBackground">@color/rift_on_background</item>
+        <item name="android:windowBackground">@color/rift_background</item>
+        <item name="android:statusBarColor">@color/rift_background</item>
+        <item name="android:navigationBarColor">@color/rift_surface</item>
+    </style>
+
+    <style name="Rift.Text.Title" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:textColor">@color/rift_on_background</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Rift.Text.Section" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textColor">@color/rift_on_background</item>
+    </style>
+    <style name="Rift.Text.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">@color/rift_on_background</item>
+    </style>
+    <style name="Rift.Text.Muted" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">@color/rift_on_surface_muted</item>
+    </style>
+</resources>
