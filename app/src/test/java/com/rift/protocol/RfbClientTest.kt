@@ -403,7 +403,7 @@ class RfbClientTest {
 
     @Test(timeout = 15_000)
     fun encodingTidakDinegosiasikanDitolak() = assertLoopViolation {
-        it.write(bytes { writeByte(0); writeByte(0); writeShort(1); writeShort(0); writeShort(0); writeShort(8); writeShort(8); writeInt(16) })
+        it.write(bytes { writeByte(0); writeByte(0); writeShort(1); writeShort(0); writeShort(0); writeShort(8); writeShort(8); writeInt(7) })
     }
 
     @Test(timeout = 15_000)

@@ -17,7 +17,7 @@ android {
         // ke Google Play (syarat target terbaru), cocok untuk distribusi sideload.
         targetSdk = 28
         versionCode = 1
-        versionName = "0.3.0-fase3"
+        versionName = "0.4.0-fase4"
     }
 
     buildTypes {

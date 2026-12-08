@@ -16,10 +16,13 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - uses: android-actions/setup-android@v3
-
-      - name: Pasang platform dan build-tools
-        run: sdkmanager "platforms;android-35" "build-tools;34.0.0"
+      # Runner ubuntu-latest sudah membawa Android SDK (ANDROID_HOME) beserta sdkmanager.
+      - name: Siapkan Android SDK bawaan runner
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platforms;android-35" "build-tools;34.0.0"
 
       - uses: gradle/actions/setup-gradle@v4
 

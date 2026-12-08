@@ -72,15 +72,15 @@ fun bytes(block: DataOutputStream.() -> Unit): ByteArray {
     return buffer.toByteArray()
 }
 
-/** SetPixelFormat(RGBX8888) + SetEncodings(CopyRect, Raw, DesktopSize) persis seperti spesifikasi RFC 6143. */
-val EXPECTED_SETUP_MESSAGES: ByteArray = bytesOf(
-    0, 0, 0, 0, // SetPixelFormat + padding
-    32, 24, 0, 1, // bpp, depth, little-endian, true colour
-    0, 255, 0, 255, 0, 255, // max R, G, B
-    0, 8, 16, // shift R, G, B
-    0, 0, 0, // padding
-    2, 0, 0, 3, // SetEncodings, padding, 3 encoding
-    0, 0, 0, 1, // CopyRect
-    0, 0, 0, 0, // Raw
-    0xFF, 0xFF, 0xFF, 0x21, // DesktopSize (-223)
-)
+/** SetPixelFormat(RGBX8888) + SetEncodings(encodings) persis seperti spesifikasi RFC 6143. */
+fun expectedSetupMessages(encodings: List<Int>): ByteArray = bytes {
+    write(bytesOf(0, 0, 0, 0)) // SetPixelFormat + padding
+    write(bytesOf(32, 24, 0, 1)) // bpp, depth, little-endian, true colour
+    write(bytesOf(0, 255, 0, 255, 0, 255)) // max R, G, B
+    write(bytesOf(0, 8, 16)) // shift R, G, B
+    write(bytesOf(0, 0, 0)) // padding
+    writeByte(2); writeByte(0); writeShort(encodings.size) // SetEncodings
+    encodings.forEach { writeInt(it) }
+}
+
+val EXPECTED_SETUP_MESSAGES: ByteArray = expectedSetupMessages(com.rift.protocol.RfbEncoding.DEFAULT)

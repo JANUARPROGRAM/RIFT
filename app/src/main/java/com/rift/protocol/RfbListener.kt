@@ -20,6 +20,16 @@ interface RfbListener {
      */
     fun onRawRows(x: Int, y: Int, width: Int, rows: Int, pixels: ByteArray, offset: Int) {}
 
+    /** Isi area dengan satu warna; [color] adalah 4 byte piksel RGBX dalam urutan memori (little-endian Int). */
+    fun onFillRect(x: Int, y: Int, width: Int, height: Int, color: Int) {}
+
+    /**
+     * Gambar kursor baru dari server (pseudo-encoding Cursor). [rgba] berisi `width * height * 4`
+     * byte R, G, B, A (alfa 0 atau 255 dari mask). Ukuran 0 berarti kursor disembunyikan.
+     * Array baru untuk tiap panggilan sehingga boleh disimpan.
+     */
+    fun onCursor(hotX: Int, hotY: Int, width: Int, height: Int, rgba: ByteArray) {}
+
     /** Salin area dari (srcX, srcY) ke (dstX, dstY); sumber dan tujuan boleh tumpang tindih. */
     fun onCopyRect(dstX: Int, dstY: Int, width: Int, height: Int, srcX: Int, srcY: Int) {}
 

@@ -35,6 +35,9 @@ class RfbClient(
 
     private var band = ByteArray(0)
     private val scratch = ByteArray(SCRATCH_BYTES)
+    private val advertised = config.encodings.toSet()
+    private val hextile = HextileDecoder(input, listener)
+    private val zrle = ZrleDecoder(input, listener)
 
     // ---------------------------------------------------------------- handshake
 
@@ -58,8 +61,8 @@ class RfbClient(
             PixelFormat.RGBX8888.writeTo(it)
             it.writeByte(MSG_SET_ENCODINGS)
             it.writeByte(0)
-            it.writeShort(RfbEncoding.SUPPORTED.size)
-            RfbEncoding.SUPPORTED.forEach { enc -> it.writeInt(enc) }
+            it.writeShort(config.encodings.size)
+            config.encodings.forEach { enc -> it.writeInt(enc) }
         }
         info
     }
@@ -142,6 +145,8 @@ class RfbClient(
             if (!closed) throw RfbException.ConnectionClosed(e)
         } catch (e: IOException) {
             if (!closed) throw e
+        } finally {
+            zrle.release()
         }
     }
 
@@ -155,9 +160,22 @@ class RfbClient(
             val y = input.readUnsignedShort()
             val w = input.readUnsignedShort()
             val h = input.readUnsignedShort()
-            when (val encoding = input.readInt()) {
+            val encoding = input.readInt()
+            if (encoding !in advertised) {
+                throw RfbException.ProtocolViolation("Encoding tidak dinegosiasikan: $encoding")
+            }
+            when (encoding) {
                 RfbEncoding.RAW -> readRaw(x, y, w, h)
                 RfbEncoding.COPY_RECT -> readCopyRect(x, y, w, h)
+                RfbEncoding.HEXTILE -> {
+                    checkInside(x, y, w, h, "Hextile")
+                    hextile.decode(x, y, w, h)
+                }
+                RfbEncoding.ZRLE -> {
+                    checkInside(x, y, w, h, "ZRLE")
+                    zrle.decode(x, y, w, h)
+                }
+                RfbEncoding.CURSOR -> readCursor(x, y, w, h)
                 RfbEncoding.DESKTOP_SIZE -> {
                     if (w == 0 || h == 0) throw RfbException.ProtocolViolation("DesktopSize dengan ukuran nol")
                     fbWidth = w
@@ -165,7 +183,7 @@ class RfbClient(
                     resized = true
                     listener.onDesktopSize(w, h)
                 }
-                else -> throw RfbException.ProtocolViolation("Encoding tidak dinegosiasikan: $encoding")
+                else -> throw RfbException.ProtocolViolation("Encoding tidak dikenal: $encoding")
             }
         }
         listener.onUpdateEnd()
@@ -194,6 +212,27 @@ class RfbClient(
         checkInside(x, y, w, h, "CopyRect (tujuan)")
         checkInside(srcX, srcY, w, h, "CopyRect (sumber)")
         listener.onCopyRect(x, y, w, h, srcX, srcY)
+    }
+
+    /** Pseudo-encoding Cursor: (x, y) = hotspot, lalu piksel RGBX dan mask bit per baris (RFC 6143 bagian 7.8.1). */
+    private fun readCursor(hotX: Int, hotY: Int, w: Int, h: Int) {
+        if (w * h > MAX_CURSOR_PIXELS) throw RfbException.ProtocolViolation("Kursor terlalu besar: ${w}x$h")
+        if (w == 0 || h == 0) {
+            listener.onCursor(hotX, hotY, 0, 0, ByteArray(0))
+            return
+        }
+        val rgba = ByteArray(w * h * PixelFormat.RGBX8888.bytesPerPixel)
+        input.readFully(rgba)
+        val maskRow = (w + 7) / 8
+        val mask = ByteArray(maskRow * h)
+        input.readFully(mask)
+        for (row in 0 until h) {
+            for (col in 0 until w) {
+                val bit = (mask[row * maskRow + col / 8].toInt() ushr (7 - col % 8)) and 1
+                rgba[(row * w + col) * 4 + 3] = if (bit == 1) 0xFF.toByte() else 0
+            }
+        }
+        listener.onCursor(hotX, hotY, w, h, rgba)
     }
 
     private fun checkInside(x: Int, y: Int, w: Int, h: Int, what: String) {
@@ -339,5 +378,6 @@ class RfbClient(
         private const val MAX_NAME_BYTES = 64 * 1024
         private const val MAX_REASON_BYTES = 64 * 1024
         private const val MAX_CUT_TEXT_BYTES = 1 shl 20
+        private const val MAX_CURSOR_PIXELS = 1024 * 1024
     }
 }

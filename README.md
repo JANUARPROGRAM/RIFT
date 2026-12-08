@@ -3,7 +3,7 @@
 Ekosistem remote desktop: klien Android (Kotlin, XML, OpenGL ES) dan server Linux/Termux
 berbasis VNC/RFB standar. Klien RIFT dirancang tetap dapat terhubung ke server VNC lain yang kompatibel.
 
-**Status: Fase 3 dari 12** (mesin protokol RFB). Mesin sudah teruji terhadap server VNC nyata, tetapi belum terhubung ke UI maupun renderer.
+**Status: Fase 4 dari 12** (decoder dan framebuffer). Mesin RFB dan framebuffer sudah teruji terhadap server VNC nyata, tetapi belum terhubung ke UI maupun renderer.
 Fitur dan status pengujian dicatat per fase; tidak ada fitur yang dinyatakan berfungsi sebelum diuji.
 
 ## Yang sudah ada (Fase 2)
@@ -23,18 +23,25 @@ Paket `protocol` (murni JVM, tanpa `android.*`) dan `network.TcpConnector`:
 - RFB 3.3, 3.7, 3.8 (versi tidak resmi dipetakan sesuai RFC 6143, termasuk 3.889 milik Apple).
 - Tipe keamanan None dan VNC Authentication (DES via `javax.crypto`); tipe lain dilaporkan sebagai tidak didukung.
 - Pixel format diminta `RGBX8888` (byte R, G, B, X) agar langsung dapat diunggah sebagai tekstur GL.
-- Encoding: Raw (dibaca per pita dengan buffer terbatas dan dipakai ulang), CopyRect, DesktopSize.
+- Encoding: Raw (dibaca per pita dengan buffer terbatas dan dipakai ulang), CopyRect, Hextile, ZRLE (satu aliran zlib per sesi), pseudo-encoding Cursor dan DesktopSize. Daftar encoding yang diiklankan dapat diatur lewat `RfbConfig.encodings`.
 - Pesan klien: SetPixelFormat, SetEncodings, FramebufferUpdateRequest, KeyEvent, PointerEvent, ClientCutText.
 - Pesan server: FramebufferUpdate, Bell, ServerCutText.
 
-Belum ada (fase berikutnya): decoder terkompresi (ZRLE/Hextile), kursor, ExtendedDesktopSize, framebuffer,
-reconnect dan manajemen sesi. Antarmuka `RfbListener` adalah titik sambung ke framebuffer (Fase 4).
+Belum ada (fase berikutnya): ExtendedDesktopSize/SetDesktopSize, Tight, reconnect dan manajemen sesi.
+
+### Framebuffer (Fase 4)
+
+`framebuffer.Framebuffer` menerapkan `RfbListener`: direct ByteBuffer RGBX8888 yang dipakai ulang saat ukuran
+berubah, `takeDirty()` untuk gabungan area berubah, `generation` untuk mendeteksi perubahan ukuran, dan kursor
+berversi. Renderer membaca lewat `read { ... }` di bawah kunci; baris penuh bersambung di memori sehingga pita
+dirty dapat diunggah ke GPU tanpa salinan perantara.
 
 ### Pengujian tanpa Android SDK
 
 ```sh
 tools/jvm-check.sh          # kompilasi dan tes bagian murni JVM (butuh kotlinc, JDK 17+, JUnit)
 tools/xvnc-integration.sh   # sama, ditambah uji terhadap TigerVNC (Xvnc) nyata di loopback
+                            # (opsional python-xlib untuk konten uji kaya dan update CopyRect)
 ```
 
 Tes integrasi dilewati otomatis bila `RIFT_VNC_PORT` tidak diatur, sehingga `./gradlew test` tetap berjalan tanpa server.
@@ -82,7 +89,7 @@ atau build komunitas) harus dicek kecocokan versinya dengan build-tools 34.0.0.
 | `core` | Aplikasi, wadah dependensi, error domain | semua kecuali `ui` |
 | `network` | Soket TCP, buffer, pemantauan koneksi | `core` |
 | `protocol` | Mesin RFB murni JVM (tanpa `android.*`) | `core` |
-| `framebuffer` | Dekoder dan penyimpan framebuffer murni JVM | `core`, `protocol` |
+| `framebuffer` | Penyimpan framebuffer dan dirty region, murni JVM | `core`, `protocol` |
 | `renderer` | OpenGL ES; hanya menerima data framebuffer | `core`, `framebuffer` |
 | `input` | Keyboard, mouse, gesture menjadi event RFB | `core`, `protocol` |
 | `performance`, `diagnostics` | Preset performa dan metrik | `core` |
